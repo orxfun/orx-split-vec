@@ -27,11 +27,12 @@ impl<T> From<Vec<T>> for SplitVec<T, Linear> {
         let f = FIXED_CAPACITIES
             .iter()
             .enumerate()
-            .find(|(_, fixed_cap)| **fixed_cap > len)
+            .find(|(_, fixed_cap)| **fixed_cap >= len)
             .map(|(f, _)| f)
             .expect("overflow");
+
         let growth = Linear::new(f);
-        let fragment = Fragment::new(Fragment::capacity_of_vec(&value), value);
+        let fragment = Fragment::new(growth.constant_fragment_capacity(), value);
         let fragments = alloc::vec![fragment];
         Self::from_raw_parts(len, fragments, growth)
     }
