@@ -1,8 +1,7 @@
-use core::{cmp::min, mem::MaybeUninit, ptr::copy_nonoverlapping};
-
 use super::constants::CUMULATIVE_CAPACITIES;
 use crate::{Doubling, Fragment, SplitVec, growth::doubling::constants::CAPACITIES};
 use alloc::vec::Vec;
+use core::{cmp::min, mem::MaybeUninit, ptr::copy_nonoverlapping};
 
 impl<T> From<Vec<T>> for SplitVec<T, Doubling> {
     /// Converts a `Vec` into a `SplitVec`.
