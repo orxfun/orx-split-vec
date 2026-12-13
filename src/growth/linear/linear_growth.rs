@@ -65,6 +65,11 @@ impl Linear {
             constant_fragment_capacity,
         }
     }
+
+    /// Capacity of each fragment.
+    pub fn constant_fragment_capacity(&self) -> usize {
+        self.constant_fragment_capacity
+    }
 }
 
 impl PseudoDefault for Linear {
